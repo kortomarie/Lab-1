@@ -1,0 +1,70 @@
+
+>#read file
+h<-read.table("Lab1_Mouse_DNA_methylation_small_table.txt")
+
+#Question 1 - Step by Step CI of Mean
+> dim(h)
+[1] 31 13
+> ncf1<-h[3,2:13]
+> ncf1
+  V2   V3   V4   V5   V6   V7    V8    V9   V10   V11   V12  V13
+3  5 5.24 2.81 5.93 2.76 3.15 17.46 15.05 16.82 19.46 16.24 16.9
+> sh2b3<-h[17,2:13]
+> sh2b3
+     V2    V3    V4    V5   V6    V7   V8    V9   V10  V11   V12   V13
+17 52.7 60.07 54.31 57.92 59.4 57.67 84.3 77.17 75.73 76.7 84.34 83.64
+> sample<-as.matriz(sh2b3)
+Error in as.matriz(sh2b3) : could not find function "as.matriz"
+
+> sample<-as.matrix(sh2b3)
+> mode(sample)
+[1] "character"
+> sample<-as.matrix(sh2b3)
+> sample
+   V2     V3      V4      V5      V6     V7      V8     V9      V10     V11    V12     V13    
+17 "52.7" "60.07" "54.31" "57.92" "59.4" "57.67" "84.3" "77.17" "75.73" "76.7" "84.34" "83.64"
+> mode(sample)
+[1] "character"
+> a<-as.numeric(sample)
+> mode(a)
+[1] "numeric"
+> m<-mean(a)
+> b<-a-m
+> c<-b^2
+> d<-sum(c)
+> n<-length(a)
+> e<-d/(n-1)
+> f<-sqrt(e)
+> #calculating t score
+> alpha<-.08
+> t<-qt(1-alpha,2,n-1)
+> w<-t*f/sqrt(n)
+> upperCL<-m+w
+> lowerCL<-m-w
+> upperCL
+[1] 75.70057
+> lowerCL
+[1] 61.62443
+
+#Question 2
+> #compute own function for Margin of Error
+> ME<-function(alpha,a,n){qt(1-alpha/2,n-1)*sd(a)/sqrt(n)}
+> alpha<-0.08
+> w<-function(alpha,a,n){qt(1-alpha/2,n-1)*sd(a)/sqrt(n)}
+> ME<-w(alpha,a,n)
+> upperCL<-mean(a)+ME
+> lowerCL<-mean(a)-ME
+
+#Question 3 - Use are to find CI
+> t.test(a,conf.level=0.92)
+
+	One Sample t-test
+
+data:  a
+t = 18.813, df = 11, p-value = 1.029e-09
+alternative hypothesis: true mean is not equal to 0
+92 percent confidence interval:
+ 61.62443 75.70057
+sample estimates:
+mean of x 
+  68.6625 
