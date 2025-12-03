@@ -1,0 +1,901 @@
+ setwd("C:/Users/tuq25989/Desktop/OneDrive - Temple University/R Directory")
+> getwd()
+[1] "C:/Users/tuq25989/Desktop/OneDrive - Temple University/R Directory"
+> a<-read.csv("MidtermGradeSheet.csv")
+> head(a)
+  Student.ID Midterm
+1         AE    81.0
+2         AN    78.5
+3         AS    82.0
+4         CA    94.0
+5         CF    77.0
+6         DN    87.0
+> order(a$Midterm)
+ [1] 34 14 33 25 10 36 26  8 24  9  5 20  2 11  1 31 13 23  3 18 21 22 30  6 16 35 17 28 32 19 37 29 15 27  4 12  7
+> a[order(a$Midterm),]
+   Student.ID Midterm
+34         XD    61.0
+14         ET    65.5
+33         VJ    68.0
+25         OO    70.0
+10         EE    70.5
+36         YC    72.0
+26         QA    72.5
+8          EA    74.0
+24         OI    75.0
+9          EC    75.5
+5          CF    77.0
+20         LM    77.0
+2          AN    78.5
+11         EI    79.0
+1          AE    81.0
+31         TN    81.0
+13         EP    81.5
+23         OA    81.5
+3          AS    82.0
+18         AA    83.5
+21         LW    86.0
+22         MA    86.0
+30         TA    86.0
+6          DN    87.0
+16         HM    87.5
+35         YB    89.0
+17         IA    89.5
+28         RN    90.0
+32         UO    90.0
+19         LA    90.5
+37         YE    92.0
+29         SA    92.5
+15         EU    93.0
+27         RA    93.5
+4          CA    94.0
+12         EL    96.5
+7          DR    99.5
+> b<-a[order(-a$Midterm),]
+> head(b)
+   Student.ID Midterm
+7          DR    99.5
+12         EL    96.5
+4          CA    94.0
+27         RA    93.5
+15         EU    93.0
+29         SA    92.5
+> new_rank<-c(1:length(b[,1]))
+> c<-data.frame(b,new_rank)
+> write.csv(c,"ranked_midterm_scores.csv")
+> read.csv("ranked_midterm_scores.csv")
+    X Student.ID Midterm new_rank
+1   7         DR    99.5        1
+2  12         EL    96.5        2
+3   4         CA    94.0        3
+4  27         RA    93.5        4
+5  15         EU    93.0        5
+6  29         SA    92.5        6
+7  37         YE    92.0        7
+8  19         LA    90.5        8
+9  28         RN    90.0        9
+10 32         UO    90.0       10
+11 17         IA    89.5       11
+12 35         YB    89.0       12
+13 16         HM    87.5       13
+14  6         DN    87.0       14
+15 21         LW    86.0       15
+16 22         MA    86.0       16
+17 30         TA    86.0       17
+18 18         AA    83.5       18
+19  3         AS    82.0       19
+20 13         EP    81.5       20
+21 23         OA    81.5       21
+22  1         AE    81.0       22
+23 31         TN    81.0       23
+24 11         EI    79.0       24
+25  2         AN    78.5       25
+26  5         CF    77.0       26
+27 20         LM    77.0       27
+28  9         EC    75.5       28
+29 24         OI    75.0       29
+30  8         EA    74.0       30
+31 26         QA    72.5       31
+32 36         YC    72.0       32
+33 10         EE    70.5       33
+34 25         OO    70.0       34
+35 33         VJ    68.0       35
+36 14         ET    65.5       36
+37 34         XD    61.0       37
+> (a1<-read.csv("ranked_midterms_scores.csv"))
+Error in file(file, "rt") : cannot open the connection
+In addition: Warning message:
+In file(file, "rt") :
+  cannot open file 'ranked_midterms_scores.csv': No such file or directory
+
+> (a1<-read.csv("ranked_midterm_scores.csv"))
+    X Student.ID Midterm new_rank
+1   7         DR    99.5        1
+2  12         EL    96.5        2
+3   4         CA    94.0        3
+4  27         RA    93.5        4
+5  15         EU    93.0        5
+6  29         SA    92.5        6
+7  37         YE    92.0        7
+8  19         LA    90.5        8
+9  28         RN    90.0        9
+10 32         UO    90.0       10
+11 17         IA    89.5       11
+12 35         YB    89.0       12
+13 16         HM    87.5       13
+14  6         DN    87.0       14
+15 21         LW    86.0       15
+16 22         MA    86.0       16
+17 30         TA    86.0       17
+18 18         AA    83.5       18
+19  3         AS    82.0       19
+20 13         EP    81.5       20
+21 23         OA    81.5       21
+22  1         AE    81.0       22
+23 31         TN    81.0       23
+24 11         EI    79.0       24
+25  2         AN    78.5       25
+26  5         CF    77.0       26
+27 20         LM    77.0       27
+28  9         EC    75.5       28
+29 24         OI    75.0       29
+30  8         EA    74.0       30
+31 26         QA    72.5       31
+32 36         YC    72.0       32
+33 10         EE    70.5       33
+34 25         OO    70.0       34
+35 33         VJ    68.0       35
+36 14         ET    65.5       36
+37 34         XD    61.0       37
+> colnames(a1)[colnames(a1)=="X"]<-"orginal_postion"
+> a1
+   orginal_postion Student.ID Midterm new_rank
+1                7         DR    99.5        1
+2               12         EL    96.5        2
+3                4         CA    94.0        3
+4               27         RA    93.5        4
+5               15         EU    93.0        5
+6               29         SA    92.5        6
+7               37         YE    92.0        7
+8               19         LA    90.5        8
+9               28         RN    90.0        9
+10              32         UO    90.0       10
+11              17         IA    89.5       11
+12              35         YB    89.0       12
+13              16         HM    87.5       13
+14               6         DN    87.0       14
+15              21         LW    86.0       15
+16              22         MA    86.0       16
+17              30         TA    86.0       17
+18              18         AA    83.5       18
+19               3         AS    82.0       19
+20              13         EP    81.5       20
+21              23         OA    81.5       21
+22               1         AE    81.0       22
+23              31         TN    81.0       23
+24              11         EI    79.0       24
+25               2         AN    78.5       25
+26               5         CF    77.0       26
+27              20         LM    77.0       27
+28               9         EC    75.5       28
+29              24         OI    75.0       29
+30               8         EA    74.0       30
+31              26         QA    72.5       31
+32              36         YC    72.0       32
+33              10         EE    70.5       33
+34              25         OO    70.0       34
+35              33         VJ    68.0       35
+36              14         ET    65.5       36
+37              34         XD    61.0       37
+> (a1[order(a1$orginal_position),])
+Error in order(a1$orginal_position) : argument 1 is not a vector
+
+> (a1[order(a1$orginal_postion),])
+   orginal_postion Student.ID Midterm new_rank
+22               1         AE    81.0       22
+25               2         AN    78.5       25
+19               3         AS    82.0       19
+3                4         CA    94.0        3
+26               5         CF    77.0       26
+14               6         DN    87.0       14
+1                7         DR    99.5        1
+30               8         EA    74.0       30
+28               9         EC    75.5       28
+33              10         EE    70.5       33
+24              11         EI    79.0       24
+2               12         EL    96.5        2
+20              13         EP    81.5       20
+36              14         ET    65.5       36
+5               15         EU    93.0        5
+13              16         HM    87.5       13
+11              17         IA    89.5       11
+18              18         AA    83.5       18
+8               19         LA    90.5        8
+27              20         LM    77.0       27
+15              21         LW    86.0       15
+16              22         MA    86.0       16
+21              23         OA    81.5       21
+29              24         OI    75.0       29
+34              25         OO    70.0       34
+31              26         QA    72.5       31
+4               27         RA    93.5        4
+9               28         RN    90.0        9
+6               29         SA    92.5        6
+17              30         TA    86.0       17
+23              31         TN    81.0       23
+10              32         UO    90.0       10
+35              33         VJ    68.0       35
+37              34         XD    61.0       37
+12              35         YB    89.0       12
+32              36         YC    72.0       32
+7               37         YE    92.0        7
+> #Use package "tidyverse"
+> install.packages("tidyverse")
+WARNING: Rtools is required to build R packages but is not currently installed. Please download and install the appropriate version of Rtools before proceeding:
+
+https://cran.rstudio.com/bin/windows/Rtools/
+also installing the dependencies ‘fastmap’, ‘sys’, ‘bit’, ‘ps’, ‘sass’, ‘digest’, ‘cachem’, ‘farver’, ‘labeling’, ‘RColorBrewer’, ‘viridisLite’, ‘rappdirs’, ‘rematch’, ‘askpass’, ‘base64enc’, ‘bit64’, ‘prettyunits’, ‘processx’, ‘evaluate’, ‘highr’, ‘xfun’, ‘yaml’, ‘bslib’, ‘fontawesome’, ‘htmltools’, ‘jquerylib’, ‘tinytex’, ‘backports’, ‘generics’, ‘glue’, ‘lifecycle’, ‘memoise’, ‘blob’, ‘DBI’, ‘R6’, ‘tidyselect’, ‘vctrs’, ‘withr’, ‘data.table’, ‘gtable’, ‘isoband’, ‘S7’, ‘scales’, ‘gargle’, ‘uuid’, ‘cellranger’, ‘curl’, ‘ids’, ‘rematch2’, ‘cpp11’, ‘pkgconfig’, ‘mime’, ‘openssl’, ‘timechange’, ‘utf8’, ‘systemfonts’, ‘textshaping’, ‘clipr’, ‘crayon’, ‘vroom’, ‘tzdb’, ‘progress’, ‘callr’, ‘fs’, ‘knitr’, ‘rmarkdown’, ‘selectr’, ‘stringi’, ‘broom’, ‘conflicted’, ‘cli’, ‘dbplyr’, ‘dplyr’, ‘dtplyr’, ‘forcats’, ‘ggplot2’, ‘googledrive’, ‘googlesheets4’, ‘haven’, ‘hms’, ‘httr’, ‘jsonlite’, ‘lubridate’, ‘magrittr’, ‘modelr’, ‘pillar’, ‘purrr’, ‘ragg’, ‘readr’, ‘readxl’, ‘reprex’, ‘rlang’, ‘rstudioapi’, ‘rvest’, ‘stringr’, ‘tibble’, ‘tidyr’, ‘xml2’
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/fastmap_1.2.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/sys_3.4.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/bit_4.6.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/ps_1.9.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/sass_0.4.10.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/digest_0.6.39.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/cachem_1.1.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/farver_2.1.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/labeling_0.4.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/RColorBrewer_1.1-3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/viridisLite_0.4.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rappdirs_0.3.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rematch_2.0.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/askpass_1.2.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/base64enc_0.1-3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/bit64_4.6.0-1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/prettyunits_1.2.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/processx_3.8.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/evaluate_1.0.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/highr_0.11.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/xfun_0.54.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/yaml_2.3.11.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/bslib_0.9.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/fontawesome_0.5.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/htmltools_0.5.8.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/jquerylib_0.1.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tinytex_0.58.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/backports_1.5.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/generics_0.1.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/glue_1.8.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/lifecycle_1.0.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/memoise_2.0.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/blob_1.2.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/DBI_1.2.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/R6_2.6.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tidyselect_1.2.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/vctrs_0.6.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/withr_3.0.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/data.table_1.17.8.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/gtable_0.3.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/isoband_0.2.7.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/S7_0.2.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/scales_1.4.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/gargle_1.6.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/uuid_1.2-1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/cellranger_1.1.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/curl_7.0.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/ids_1.0.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rematch2_2.1.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/cpp11_0.5.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/pkgconfig_2.0.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/mime_0.13.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/openssl_2.3.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/timechange_0.3.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/utf8_1.2.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/systemfonts_1.3.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/textshaping_1.0.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/clipr_0.8.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/crayon_1.5.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/vroom_1.6.7.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tzdb_0.5.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/progress_1.2.3.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/callr_3.7.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/fs_1.6.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/knitr_1.50.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rmarkdown_2.30.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/selectr_0.5-0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/stringi_1.8.7.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/broom_1.0.10.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/conflicted_1.2.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/cli_3.6.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/dbplyr_2.5.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/dplyr_1.1.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/dtplyr_1.3.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/forcats_1.0.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/ggplot2_4.0.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/googledrive_2.1.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/googlesheets4_1.1.2.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/haven_2.5.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/hms_1.1.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/httr_1.4.7.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/jsonlite_2.0.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/lubridate_1.9.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/magrittr_2.0.4.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/modelr_0.1.11.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/pillar_1.11.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/purrr_1.2.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/ragg_1.5.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/readr_2.1.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/readxl_1.4.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/reprex_2.1.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rlang_1.1.6.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rstudioapi_0.17.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/rvest_1.0.5.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/stringr_1.6.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tibble_3.3.0.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tidyr_1.3.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/xml2_1.5.1.zip'
+trying URL 'https://cran.rstudio.com/bin/windows/contrib/4.5/tidyverse_2.0.0.zip'
+package ‘fastmap’ successfully unpacked and MD5 sums checked
+package ‘sys’ successfully unpacked and MD5 sums checked
+package ‘bit’ successfully unpacked and MD5 sums checked
+package ‘ps’ successfully unpacked and MD5 sums checked
+package ‘sass’ successfully unpacked and MD5 sums checked
+package ‘digest’ successfully unpacked and MD5 sums checked
+package ‘cachem’ successfully unpacked and MD5 sums checked
+package ‘farver’ successfully unpacked and MD5 sums checked
+package ‘labeling’ successfully unpacked and MD5 sums checked
+package ‘RColorBrewer’ successfully unpacked and MD5 sums checked
+package ‘viridisLite’ successfully unpacked and MD5 sums checked
+package ‘rappdirs’ successfully unpacked and MD5 sums checked
+package ‘rematch’ successfully unpacked and MD5 sums checked
+package ‘askpass’ successfully unpacked and MD5 sums checked
+package ‘base64enc’ successfully unpacked and MD5 sums checked
+package ‘bit64’ successfully unpacked and MD5 sums checked
+package ‘prettyunits’ successfully unpacked and MD5 sums checked
+package ‘processx’ successfully unpacked and MD5 sums checked
+package ‘evaluate’ successfully unpacked and MD5 sums checked
+package ‘highr’ successfully unpacked and MD5 sums checked
+package ‘xfun’ successfully unpacked and MD5 sums checked
+package ‘yaml’ successfully unpacked and MD5 sums checked
+package ‘bslib’ successfully unpacked and MD5 sums checked
+package ‘fontawesome’ successfully unpacked and MD5 sums checked
+package ‘htmltools’ successfully unpacked and MD5 sums checked
+package ‘jquerylib’ successfully unpacked and MD5 sums checked
+package ‘tinytex’ successfully unpacked and MD5 sums checked
+package ‘backports’ successfully unpacked and MD5 sums checked
+package ‘generics’ successfully unpacked and MD5 sums checked
+package ‘glue’ successfully unpacked and MD5 sums checked
+package ‘lifecycle’ successfully unpacked and MD5 sums checked
+package ‘memoise’ successfully unpacked and MD5 sums checked
+package ‘blob’ successfully unpacked and MD5 sums checked
+package ‘DBI’ successfully unpacked and MD5 sums checked
+package ‘R6’ successfully unpacked and MD5 sums checked
+package ‘tidyselect’ successfully unpacked and MD5 sums checked
+package ‘vctrs’ successfully unpacked and MD5 sums checked
+package ‘withr’ successfully unpacked and MD5 sums checked
+package ‘data.table’ successfully unpacked and MD5 sums checked
+package ‘gtable’ successfully unpacked and MD5 sums checked
+package ‘isoband’ successfully unpacked and MD5 sums checked
+package ‘S7’ successfully unpacked and MD5 sums checked
+package ‘scales’ successfully unpacked and MD5 sums checked
+package ‘gargle’ successfully unpacked and MD5 sums checked
+package ‘uuid’ successfully unpacked and MD5 sums checked
+package ‘cellranger’ successfully unpacked and MD5 sums checked
+package ‘curl’ successfully unpacked and MD5 sums checked
+package ‘ids’ successfully unpacked and MD5 sums checked
+package ‘rematch2’ successfully unpacked and MD5 sums checked
+package ‘cpp11’ successfully unpacked and MD5 sums checked
+package ‘pkgconfig’ successfully unpacked and MD5 sums checked
+package ‘mime’ successfully unpacked and MD5 sums checked
+package ‘openssl’ successfully unpacked and MD5 sums checked
+package ‘timechange’ successfully unpacked and MD5 sums checked
+package ‘utf8’ successfully unpacked and MD5 sums checked
+package ‘systemfonts’ successfully unpacked and MD5 sums checked
+package ‘textshaping’ successfully unpacked and MD5 sums checked
+package ‘clipr’ successfully unpacked and MD5 sums checked
+package ‘crayon’ successfully unpacked and MD5 sums checked
+package ‘vroom’ successfully unpacked and MD5 sums checked
+package ‘tzdb’ successfully unpacked and MD5 sums checked
+package ‘progress’ successfully unpacked and MD5 sums checked
+package ‘callr’ successfully unpacked and MD5 sums checked
+package ‘fs’ successfully unpacked and MD5 sums checked
+package ‘knitr’ successfully unpacked and MD5 sums checked
+package ‘rmarkdown’ successfully unpacked and MD5 sums checked
+package ‘selectr’ successfully unpacked and MD5 sums checked
+package ‘stringi’ successfully unpacked and MD5 sums checked
+package ‘broom’ successfully unpacked and MD5 sums checked
+package ‘conflicted’ successfully unpacked and MD5 sums checked
+package ‘cli’ successfully unpacked and MD5 sums checked
+package ‘dbplyr’ successfully unpacked and MD5 sums checked
+package ‘dplyr’ successfully unpacked and MD5 sums checked
+package ‘dtplyr’ successfully unpacked and MD5 sums checked
+package ‘forcats’ successfully unpacked and MD5 sums checked
+package ‘ggplot2’ successfully unpacked and MD5 sums checked
+package ‘googledrive’ successfully unpacked and MD5 sums checked
+package ‘googlesheets4’ successfully unpacked and MD5 sums checked
+package ‘haven’ successfully unpacked and MD5 sums checked
+package ‘hms’ successfully unpacked and MD5 sums checked
+package ‘httr’ successfully unpacked and MD5 sums checked
+package ‘jsonlite’ successfully unpacked and MD5 sums checked
+package ‘lubridate’ successfully unpacked and MD5 sums checked
+package ‘magrittr’ successfully unpacked and MD5 sums checked
+package ‘modelr’ successfully unpacked and MD5 sums checked
+package ‘pillar’ successfully unpacked and MD5 sums checked
+package ‘purrr’ successfully unpacked and MD5 sums checked
+package ‘ragg’ successfully unpacked and MD5 sums checked
+package ‘readr’ successfully unpacked and MD5 sums checked
+package ‘readxl’ successfully unpacked and MD5 sums checked
+package ‘reprex’ successfully unpacked and MD5 sums checked
+package ‘rlang’ successfully unpacked and MD5 sums checked
+package ‘rstudioapi’ successfully unpacked and MD5 sums checked
+package ‘rvest’ successfully unpacked and MD5 sums checked
+package ‘stringr’ successfully unpacked and MD5 sums checked
+package ‘tibble’ successfully unpacked and MD5 sums checked
+package ‘tidyr’ successfully unpacked and MD5 sums checked
+package ‘xml2’ successfully unpacked and MD5 sums checked
+package ‘tidyverse’ successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\tuq25989\AppData\Local\Temp\RtmpGwywvq\downloaded_packages
+> library(tidyverse)
+── Attaching core tidyverse packages ───────────────────────────────────────────────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.0
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.2.0     
+── Conflicts ─────────────────────────────────────────────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package to force all conflicts to become errors
+> (a<-seq(1,10,length.out=3))
+[1]  1.0  5.5 10.0
+> (b<-seq(2,12,length.out=3))
+[1]  2  7 12
+> (c<-data.frame(a,b))
+     a  b
+1  1.0  2
+2  5.5  7
+3 10.0 12
+> (d<-rep(NA,3))
+[1] NA NA NA
+> (z<-rep(NA,5))
+[1] NA NA NA NA NA
+> (k<-rep(K,5))
+Error: object 'K' not found
+
+> is.na(a)
+[1] FALSE FALSE FALSE
+> is.na(d)
+[1] TRUE TRUE TRUE
+> is.na(c)
+         a     b
+[1,] FALSE FALSE
+[2,] FALSE FALSE
+[3,] FALSE FALSE
+> #filter function
+> (filter(c,b%in%c(1)))
+[1] a b
+<0 rows> (or 0-length row.names)
+> (filter(c,b%in%c(2,12)))
+   a  b
+1  1  2
+2 10 12
+> (c<-data.frame(a,b,d))
+     a  b  d
+1  1.0  2 NA
+2  5.5  7 NA
+3 10.0 12 NA
+> (filter(c,b==12))
+   a  b  d
+1 10 12 NA
+> (filter(c,b!=12))
+    a b  d
+1 1.0 2 NA
+2 5.5 7 NA
+> (filter(c,between(b,1,8)))
+    a b  d
+1 1.0 2 NA
+2 5.5 7 NA
+> (between(b,1,8))
+[1]  TRUE  TRUE FALSE
+> #arrange function
+> a<-c(1,3,9)
+> b<-c(2,12,5)
+> d<-rep(NA,3)
+> (c<-data.frame(a,b,d))
+  a  b  d
+1 1  2 NA
+2 3 12 NA
+3 9  5 NA
+> (arrange(c,b))
+  a  b  d
+1 1  2 NA
+2 9  5 NA
+3 3 12 NA
+> arrange(c,desc(b))
+  a  b  d
+1 3 12 NA
+2 9  5 NA
+3 1  2 NA
+> 
+> a<-c(2,3,1,0)
+> b<-c(3,3,8,7)
+> c<-c(4,10,11,8)
+> (d<-data.frame(a,c,b))
+  a  c b
+1 2  4 3
+2 3 10 3
+3 1 11 8
+4 0  8 7
+> (arrange(d,b))
+  a  c b
+1 2  4 3
+2 3 10 3
+3 0  8 7
+4 1 11 8
+> a<-c(1,0,NA,3)
+> b<-c(8,NA,3,3)
+> c<-c(11,8,4,NA)
+> (d<-data.frame(a,b,c))
+   a  b  c
+1  1  8 11
+2  0 NA  8
+3 NA  3  4
+4  3  3 NA
+> (arrange(d,desc(is.na(a)),desc(is.na(b)),desc(is.na(c))))
+   a  b  c
+1 NA  3  4
+2  0 NA  8
+3  3  3 NA
+4  1  8 11
+> as.tibble(d)
+# A tibble: 4 × 3
+      a     b     c
+  <dbl> <dbl> <dbl>
+1     1     8    11
+2     0    NA     8
+3    NA     3     4
+4     3     3    NA
+Warning message:
+`as.tibble()` was deprecated in tibble 2.0.0.
+ℹ Please use `as_tibble()` instead.
+ℹ The signature and semantics have changed, see `?as_tibble`.
+This warning is displayed once every 8 hours.
+Call `lifecycle::last_lifecycle_warnings()` to see where this warning was generated. 
+
+> as_tibble(d)
+# A tibble: 4 × 3
+      a     b     c
+  <dbl> <dbl> <dbl>
+1     1     8    11
+2     0    NA     8
+3    NA     3     4
+4     3     3    NA
+> select(d,c("a","b"))
+   a  b
+1  1  8
+2  0 NA
+3 NA  3
+4  3  3
+> select(d,-c("a","b"))
+   c
+1 11
+2  8
+3  4
+4 NA
+> (select(d,starts_witj("a")))
+Error in `select()`:
+ℹ In argument: `starts_witj("a")`.
+Caused by error in `starts_witj()`:
+! could not find function "starts_witj"
+Run `rlang::last_trace()` to see where the error occurred.
+
+> (select(d,starts_with("a")))
+   a
+1  1
+2  0
+3 NA
+4  3
+> #Tricks for column and row names
+> a<-matrix(1:100,ncol=10,byrow=TRUE)
+> colnames(a)=c(sprintf("a%s",1:10))
+> rownames(a)=c(sprintf("b%s",1:10))
+> a
+    a1 a2 a3 a4 a5 a6 a7 a8 a9 a10
+b1   1  2  3  4  5  6  7  8  9  10
+b2  11 12 13 14 15 16 17 18 19  20
+b3  21 22 23 24 25 26 27 28 29  30
+b4  31 32 33 34 35 36 37 38 39  40
+b5  41 42 43 44 45 46 47 48 49  50
+b6  51 52 53 54 55 56 57 58 59  60
+b7  61 62 63 64 65 66 67 68 69  70
+b8  71 72 73 74 75 76 77 78 79  80
+b9  81 82 83 84 85 86 87 88 89  90
+b10 91 92 93 94 95 96 97 98 99 100
+> (colnames(a)=c(sprintf("a%s",1:5),"A6",sprintf("a%s",7:10)))
+ [1] "a1"  "a2"  "a3"  "a4"  "a5"  "A6"  "a7"  "a8"  "a9"  "a10"
+> a
+    a1 a2 a3 a4 a5 A6 a7 a8 a9 a10
+b1   1  2  3  4  5  6  7  8  9  10
+b2  11 12 13 14 15 16 17 18 19  20
+b3  21 22 23 24 25 26 27 28 29  30
+b4  31 32 33 34 35 36 37 38 39  40
+b5  41 42 43 44 45 46 47 48 49  50
+b6  51 52 53 54 55 56 57 58 59  60
+b7  61 62 63 64 65 66 67 68 69  70
+b8  71 72 73 74 75 76 77 78 79  80
+b9  81 82 83 84 85 86 87 88 89  90
+b10 91 92 93 94 95 96 97 98 99 100
+> A<-data.frame(a)
+> (select(A,starts_with("a")))
+    a1 a2 a3 a4 a5 A6 a7 a8 a9 a10
+b1   1  2  3  4  5  6  7  8  9  10
+b2  11 12 13 14 15 16 17 18 19  20
+b3  21 22 23 24 25 26 27 28 29  30
+b4  31 32 33 34 35 36 37 38 39  40
+b5  41 42 43 44 45 46 47 48 49  50
+b6  51 52 53 54 55 56 57 58 59  60
+b7  61 62 63 64 65 66 67 68 69  70
+b8  71 72 73 74 75 76 77 78 79  80
+b9  81 82 83 84 85 86 87 88 89  90
+b10 91 92 93 94 95 96 97 98 99 100
+> colnames(A)[colnames(A)=="A6"]<-"C2"
+> A
+    a1 a2 a3 a4 a5 C2 a7 a8 a9 a10
+b1   1  2  3  4  5  6  7  8  9  10
+b2  11 12 13 14 15 16 17 18 19  20
+b3  21 22 23 24 25 26 27 28 29  30
+b4  31 32 33 34 35 36 37 38 39  40
+b5  41 42 43 44 45 46 47 48 49  50
+b6  51 52 53 54 55 56 57 58 59  60
+b7  61 62 63 64 65 66 67 68 69  70
+b8  71 72 73 74 75 76 77 78 79  80
+b9  81 82 83 84 85 86 87 88 89  90
+b10 91 92 93 94 95 96 97 98 99 100
+> rownames(A)[rownames(A)=="b6"]<-"B6"
+> A
+    a1 a2 a3 a4 a5 C2 a7 a8 a9 a10
+b1   1  2  3  4  5  6  7  8  9  10
+b2  11 12 13 14 15 16 17 18 19  20
+b3  21 22 23 24 25 26 27 28 29  30
+b4  31 32 33 34 35 36 37 38 39  40
+b5  41 42 43 44 45 46 47 48 49  50
+B6  51 52 53 54 55 56 57 58 59  60
+b7  61 62 63 64 65 66 67 68 69  70
+b8  71 72 73 74 75 76 77 78 79  80
+b9  81 82 83 84 85 86 87 88 89  90
+b10 91 92 93 94 95 96 97 98 99 100
+> select(A,"a10","a9","a7","a8",everything())
+    a10 a9 a7 a8 a1 a2 a3 a4 a5 C2
+b1   10  9  7  8  1  2  3  4  5  6
+b2   20 19 17 18 11 12 13 14 15 16
+b3   30 29 27 28 21 22 23 24 25 26
+b4   40 39 37 38 31 32 33 34 35 36
+b5   50 49 47 48 41 42 43 44 45 46
+B6   60 59 57 58 51 52 53 54 55 56
+b7   70 69 67 68 61 62 63 64 65 66
+b8   80 79 77 78 71 72 73 74 75 76
+b9   90 89 87 88 81 82 83 84 85 86
+b10 100 99 97 98 91 92 93 94 95 96
+> (A1<-mutate(A,a11=a2+a3))
+    a1 a2 a3 a4 a5 C2 a7 a8 a9 a10 a11
+b1   1  2  3  4  5  6  7  8  9  10   5
+b2  11 12 13 14 15 16 17 18 19  20  25
+b3  21 22 23 24 25 26 27 28 29  30  45
+b4  31 32 33 34 35 36 37 38 39  40  65
+b5  41 42 43 44 45 46 47 48 49  50  85
+B6  51 52 53 54 55 56 57 58 59  60 105
+b7  61 62 63 64 65 66 67 68 69  70 125
+b8  71 72 73 74 75 76 77 78 79  80 145
+b9  81 82 83 84 85 86 87 88 89  90 165
+b10 91 92 93 94 95 96 97 98 99 100 185
+> (transmute(A,a11=a2+a3))
+    a11
+b1    5
+b2   25
+b3   45
+b4   65
+b5   85
+B6  105
+b7  125
+b8  145
+b9  165
+b10 185
+> #Question 1
+> a<-read.csv("MidtermGradeSheet.csv")
+> a
+   Student.ID Midterm
+1          AE    81.0
+2          AN    78.5
+3          AS    82.0
+4          CA    94.0
+5          CF    77.0
+6          DN    87.0
+7          DR    99.5
+8          EA    74.0
+9          EC    75.5
+10         EE    70.5
+11         EI    79.0
+12         EL    96.5
+13         EP    81.5
+14         ET    65.5
+15         EU    93.0
+16         HM    87.5
+17         IA    89.5
+18         AA    83.5
+19         LA    90.5
+20         LM    77.0
+21         LW    86.0
+22         MA    86.0
+23         OA    81.5
+24         OI    75.0
+25         OO    70.0
+26         QA    72.5
+27         RA    93.5
+28         RN    90.0
+29         SA    92.5
+30         TA    86.0
+31         TN    81.0
+32         UO    90.0
+33         VJ    68.0
+34         XD    61.0
+35         YB    89.0
+36         YC    72.0
+37         YE    92.0
+> arrange(a,desc("Midterm"))
+   Student.ID Midterm
+1          AE    81.0
+2          AN    78.5
+3          AS    82.0
+4          CA    94.0
+5          CF    77.0
+6          DN    87.0
+7          DR    99.5
+8          EA    74.0
+9          EC    75.5
+10         EE    70.5
+11         EI    79.0
+12         EL    96.5
+13         EP    81.5
+14         ET    65.5
+15         EU    93.0
+16         HM    87.5
+17         IA    89.5
+18         AA    83.5
+19         LA    90.5
+20         LM    77.0
+21         LW    86.0
+22         MA    86.0
+23         OA    81.5
+24         OI    75.0
+25         OO    70.0
+26         QA    72.5
+27         RA    93.5
+28         RN    90.0
+29         SA    92.5
+30         TA    86.0
+31         TN    81.0
+32         UO    90.0
+33         VJ    68.0
+34         XD    61.0
+35         YB    89.0
+36         YC    72.0
+37         YE    92.0
+> (arrange(a,desc("Midterm")))
+   Student.ID Midterm
+1          AE    81.0
+2          AN    78.5
+3          AS    82.0
+4          CA    94.0
+5          CF    77.0
+6          DN    87.0
+7          DR    99.5
+8          EA    74.0
+9          EC    75.5
+10         EE    70.5
+11         EI    79.0
+12         EL    96.5
+13         EP    81.5
+14         ET    65.5
+15         EU    93.0
+16         HM    87.5
+17         IA    89.5
+18         AA    83.5
+19         LA    90.5
+20         LM    77.0
+21         LW    86.0
+22         MA    86.0
+23         OA    81.5
+24         OI    75.0
+25         OO    70.0
+26         QA    72.5
+27         RA    93.5
+28         RN    90.0
+29         SA    92.5
+30         TA    86.0
+31         TN    81.0
+32         UO    90.0
+33         VJ    68.0
+34         XD    61.0
+35         YB    89.0
+36         YC    72.0
+37         YE    92.0
+> b<-data.frame(a)
+> (arrange(b,desc("Midterm")))
+   Student.ID Midterm
+1          AE    81.0
+2          AN    78.5
+3          AS    82.0
+4          CA    94.0
+5          CF    77.0
+6          DN    87.0
+7          DR    99.5
+8          EA    74.0
+9          EC    75.5
+10         EE    70.5
+11         EI    79.0
+12         EL    96.5
+13         EP    81.5
+14         ET    65.5
+15         EU    93.0
+16         HM    87.5
+17         IA    89.5
+18         AA    83.5
+19         LA    90.5
+20         LM    77.0
+21         LW    86.0
+22         MA    86.0
+23         OA    81.5
+24         OI    75.0
+25         OO    70.0
+26         QA    72.5
+27         RA    93.5
+28         RN    90.0
+29         SA    92.5
+30         TA    86.0
+31         TN    81.0
+32         UO    90.0
+33         VJ    68.0
+34         XD    61.0
+35         YB    89.0
+36         YC    72.0
+37         YE    92.0
+> (arrange(b,desc(Midterm)))
+   Student.ID Midterm
+1          DR    99.5
+2          EL    96.5
+3          CA    94.0
+4          RA    93.5
+5          EU    93.0
+6          SA    92.5
+7          YE    92.0
+8          LA    90.5
+9          RN    90.0
+10         UO    90.0
+11         IA    89.5
+12         YB    89.0
+13         HM    87.5
+14         DN    87.0
+15         LW    86.0
+16         MA    86.0
+17         TA    86.0
+18         AA    83.5
+19         AS    82.0
+20         EP    81.5
+21         OA    81.5
+22         AE    81.0
+23         TN    81.0
+24         EI    79.0
+25         AN    78.5
+26         CF    77.0
+27         LM    77.0
+28         EC    75.5
+29         OI    75.0
+30         EA    74.0
+31         QA    72.5
+32         YC    72.0
+33         EE    70.5
+34         OO    70.0
+35         VJ    68.0
+36         ET    65.5
+37         XD    61.0
