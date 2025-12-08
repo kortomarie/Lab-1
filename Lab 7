@@ -1,0 +1,7 @@
+ setwd("C:/Users/tuq25989/Desktop/OneDrive - Temple University/R Directory")
+read.csv("Mouse_DNA_methylation_Aging.csv")
+ k<-read.csv("Mouse_DNA_methylation_Aging.csv")
+View(k)
+install.packages("ggplot2")
+library(ggplot2)
+ ggplot(k,aes(x=Age_Months,y=Mean,colour=Mouse))+geom_bar(stat="identity",position=position_dodge(),color="white")+geom_errorbar(aes(ymin=Mean-SEM,ymax=Mean+SEM),width=0.2,position=position_dodge(0.9))+ggtitle("DNA methylation level in GF and SPF mice at different ages")+xlab("Ages of the mice")+ylab("Average DNA Methylation")+theme_bw()+theme(panel.grid.minor=element_blank())+theme(panel.grid.major=element_blank())
